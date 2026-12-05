@@ -21,6 +21,9 @@ services:
       polar.commands: "qmk"
     # exec で入るだけなので、起きていればよい
     command: sleep infinity
+    # PID 1 の sleep は孤児を回収しないので、exec で打ったコマンドの子がゾンビのまま
+    # たまる。tini に回収させる
+    init: true
     healthcheck:
       test: ["CMD", "test", "-f", "/qmk_firmware/keyboards/windmill/windmill.c"]
       interval: 5s
